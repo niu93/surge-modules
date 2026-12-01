@@ -45,11 +45,17 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 
 说明文档：[高德模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md)
 
-## 分流规则
+## Rex 远程分流规则
 
-Rex 分流规则位于 [`surge/分流/Rex/`](surge/%E5%88%86%E6%B5%81/Rex/)。它们是规则集，不是完整配置，也不包含代理节点。
+Rex 没有单一的完整配置订阅文件，提供以下 3 个可直接远程引用的 Surge `RULE-SET`：
 
-示例：
+| 规则集 | 远程地址 |
+|---|---|
+| 通用代理 | [Rex-Proxy.list](https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88%86%E6%B5%81/Rex/Rex-Proxy.list) |
+| 日本节点 | [Rex-JP.list](https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88%86%E6%B5%81/Rex/Rex-JP.list) |
+| 台湾节点 | [Rex-TW.list](https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88%86%E6%B5%81/Rex/Rex-TW.list) |
+
+在主配置 `[Rule]` 中引用：
 
 ```ini
 RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88%86%E6%B5%81/Rex/Rex-Proxy.list,Proxy
@@ -57,7 +63,7 @@ RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88
 RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88%86%E6%B5%81/Rex/Rex-TW.list,台湾节点
 ```
 
-请把规则放在主配置 `[Rule]` 的合适位置，并确认策略组名称与自己的配置一致。
+把这些规则放在宽泛直连、GEOIP 和 `FINAL` 之前，并确认最后一列的策略组名称与你的主配置一致。它们只提供域名分流规则，不包含节点、订阅凭证或完整 Surge 配置。详细说明见 [`surge/分流/Rex/README.md`](surge/%E5%88%86%E6%B5%81/Rex/README.md)。
 
 ## 编写与维护
 
