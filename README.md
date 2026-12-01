@@ -37,12 +37,6 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule
 ```
 
-测试模块：
-
-```text
-https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap-Rebuild-Test.sgmodule
-```
-
 说明文档：[高德模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md)
 
 ## Rex 远程分流规则
