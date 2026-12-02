@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Surge Modules · 一键导入</title>
+  <style>
+    :root {
+      /* 原始浅色 / 深色色值令牌 */
+      --bg-light: #f6f7f9;
+      --bg-dark: #0d1117;
+      --surface-light: #ffffff;
+      --surface-dark: #161b22;
+      --surface-subtle-light: #f0f3f7;
+      --surface-subtle-dark: #1f2630;
+      --border-light: rgba(15, 23, 42, 0.09);
+      --border-dark: rgba(240, 246, 252, 0.12);
+      --text-light: #111827;
+      --text-dark: #f0f6fc;
+      --muted-light: #57606a;
+      --muted-dark: #8b949e;
+      --brand-light: #0969da;
+      --brand-dark: #58a6ff;
+      --brand-hover-light: #0550ae;
+      --brand-hover-dark: #79c0ff;
+      --brand-fg-light: #ffffff;
+      --brand-fg-dark: #0d1117;
+      --badge-bg-light: #eaf2ff;
+      --badge-bg-dark: rgba(56, 139, 253, 0.16);
+      --badge-fg-light: #0969da;
+      --badge-fg-dark: #79c0ff;
+      --ok-light: #1a7f37;
+      --ok-dark: #3fb950;
+      --err-light: #cf222e;
+      --err-dark: #f85149;
+      --warn-bg-light: #fff8c5;
+      --warn-bg-dark: rgba(187, 128, 9, 0.18);
+      --warn-border-light: rgba(154, 103, 0, 0.25);
+      --warn-border-dark: rgba(210, 153, 34, 0.35);
+      --shadow-light: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --shadow-dark: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+
+      /* 默认语义令牌（浅色回退） */
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-subtle: var(--surface-subtle-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --brand: var(--brand-light);
+      --brand-hover: var(--brand-hover-light);
+      --brand-fg: var(--brand-fg-light);
+      --badge-bg: var(--badge-bg-light);
+      --badge-fg: var(--badge-fg-light);
+      --ok: var(--ok-light);
+      --err: var(--err-light);
+      --warn-bg: var(--warn-bg-light);
+      --warn-border: var(--warn-border-light);
+      --shadow: var(--shadow-light);
+
+      color-scheme: light dark;
+      accent-color: var(--brand);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-subtle: var(--surface-subtle-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --brand: var(--brand-dark);
+        --brand-hover: var(--brand-hover-dark);
+        --brand-fg: var(--brand-fg-dark);
+        --badge-bg: var(--badge-bg-dark);
+        --badge-fg: var(--badge-fg-dark);
+        --ok: var(--ok-dark);
+        --err: var(--err-dark);
+        --warn-bg: var(--warn-bg-dark);
+        --warn-border: var(--warn-border-dark);
+        --shadow: var(--shadow-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --brand: light-dark(var(--brand-light), var(--brand-dark));
+        --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+        --brand-fg: light-dark(var(--brand-fg-light), var(--brand-fg-dark));
+        --badge-bg: light-dark(var(--badge-bg-light), var(--badge-bg-dark));
+        --badge-fg: light-dark(var(--badge-fg-light), var(--badge-fg-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --err: light-dark(var(--err-light), var(--err-dark));
+        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+        --warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      padding-block: max(20px, env(safe-area-inset-top)) max(32px, env(safe-area-inset-bottom));
+      padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+    }
+
+    .container {
+      max-inline-size: 640px;
+      margin-inline: auto;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-end: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .repo-link {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .repo-link:hover {
+      text-decoration: none;
+      border-color: var(--brand);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card {
+      margin-block-start: 14px;
+    }
+
+    .card-featured {
+      border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+      margin-block-end: 20px;
+    }
+
+    .card-alert {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      margin-block-end: 20px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .card-featured .card-title {
+      font-size: 19px;
+    }
+
+    .badge {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.5;
+      border-radius: 999px;
+      color: var(--badge-fg);
+      background: var(--badge-bg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-desc {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .meta-hint {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .code-box {
+      margin-block-start: 12px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-block-start: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-inline-size: 44px;
+      min-block-size: 40px;
+      padding: 0 15px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-fg);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding-inline: 10px;
+      font-weight: 500;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+    }
+
+    /* 复制按钮与状态气泡（遵循无障碍 live region 规范） */
+    .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copy-button {
+      min-inline-size: 44px;
+      min-block-size: 40px;
+    }
+
+    .copy-button .icon-check {
+      display: none;
+    }
+
+    .copy-button[data-copied] {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .copy-button[data-copied] .icon-copy {
+      display: none;
+    }
+
+    .copy-button[data-copied] .icon-check {
+      display: inline-block;
+    }
+
+    .copy-button[data-failed] {
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .tip {
+      position: absolute;
+      inset-block-end: calc(100% + 6px);
+      inset-inline-start: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--brand-fg);
+      background: var(--text);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .copy-button[data-copied] + .tip,
+    .copy-button[data-failed] + .tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .section-title {
+      margin: 24px 0 10px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .footer {
+      margin-block-start: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer p {
+      margin: 4px 0;
+    }
+
+    .icon {
+      inline-size: 16px;
+      block-size: 16px;
+      flex: none;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .actions .btn-primary {
+        grid-column: 1 / -1;
+      }
+
+      .actions .copy,
+      .actions .copy-button {
+        inline-size: 100%;
+      }
+
+      .actions .btn-ghost {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .repo-link,
+      .tip {
+        transition: opacity 0.15s ease;
+      }
+
+      .btn:active {
+        transform: none;
+      }
+
+      .tip,
+      .copy-button[data-copied] + .tip,
+      .copy-button[data-failed] + .tip {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <h1>Surge Modules</h1>
+        <p>一键导入与规则复制 · 仅限本仓库公开模块</p>
+      </div>
+      <a class="repo-link" href="https://github.com/niu93/surge-modules" rel="noopener">
+        GitHub 仓库
+      </a>
+    </header>
+
+    <section id="featured-root" aria-live="polite"></section>
+
+    <h2 class="section-title" id="modules-heading">去广告与精简模块</h2>
+    <section id="modules-list" aria-labelledby="modules-heading"></section>
+
+    <h2 class="section-title" id="rex-heading">Rex 远程分流规则（v1.0.0）</h2>
+    <section class="card" aria-labelledby="rex-heading">
+      <div class="card-head">
+        <h3 class="card-title">主配置 [Rule] 引用片段</h3>
+        <span class="badge">RULE-SET · 25 条</span>
+      </div>
+      <p class="card-desc">
+        仅包含域名分流规则（通用代理 21 条、JP 3 条、TW 1 条），无需 MITM，请添加到 Surge 主配置 <code>[Rule]</code> 中 <code>FINAL</code> 之前，并将策略组名称改为与你的配置一致。
+      </p>
+      <pre class="code-box" tabindex="0"><code id="rex-rules">RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88%86%E6%B5%81/Rex/Rex-TW.list,台湾节点
+RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88%86%E6%B5%81/Rex/Rex-JP.list,日本节点
+RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88%86%E6%B5%81/Rex/Rex-Proxy.list,Proxy</code></pre>
+      <div class="actions">
+        <span class="copy">
+          <button type="button" class="btn btn-secondary copy-button" command="--copy" commandfor="rex-rules">
+            <svg class="icon icon-copy" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+            <svg class="icon icon-check" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
+            <span>复制规则片段</span>
+          </button>
+          <span class="tip" role="status"></span>
+        </span>
+        <a class="btn btn-ghost" href="https://github.com/niu93/surge-modules/blob/main/surge/%E5%88%86%E6%B5%81/Rex/README.md" rel="noopener">
+          查看分流说明
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>本页面仅允许导入 <code>niu93/surge-modules</code> 仓库内的公开模块，拒绝第三方外部链接。</p>
+      <p>如在微信或 App 内置浏览器中无法唤起 Surge，请点击右上角选择「在 Safari 中打开」或直接复制链接手动添加。</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const RAW_PREFIX = 'https://raw.githubusercontent.com/niu93/surge-modules/main/';
+
+      const MODULES = [
+        {
+          id: 'pinduoduo',
+          aliases: ['pdd'],
+          name: '拼多多去广告与精简',
+          version: 'v2.0.1',
+          desc: '精简首页金刚区、异形横幅、拼小圈与营销弹窗；底栏保留首页/聊天/个人中心，保留百亿补贴与多多买菜；拦截 HTTPDNS/QUIC，纯原生无远程脚本。',
+          rawUrl: RAW_PREFIX + 'surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule',
+          docUrl: 'https://github.com/niu93/surge-modules/blob/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md',
+          srcUrl: 'https://github.com/niu93/surge-modules/blob/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule'
+        },
+        {
+          id: 'amap',
+          aliases: ['gaode'],
+          name: '高德地图去广告',
+          version: 'v0.1.3',
+          desc: '清理开屏广告、首页天气/推荐图文、打车页活动弹窗与气泡、“我的”页面多余推广入口，完整保留地图导航与打车核心功能。',
+          rawUrl: RAW_PREFIX + 'surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule',
+          docUrl: 'https://github.com/niu93/surge-modules/blob/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md',
+          srcUrl: 'https://github.com/niu93/surge-modules/blob/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule'
+        },
+        {
+          id: 'kfc',
+          aliases: [],
+          name: '肯德基去开屏广告',
+          version: '单模块版',
+          desc: '清除肯德基动态开屏广告，自动加载同仓库配套脚本，不影响点餐、菜单、订单与其他业务接口。',
+          rawUrl: RAW_PREFIX + 'surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E8%82%AF%E5%BE%B7%E5%9F%BA/KFC-Skip-Launch-Ad.sgmodule',
+          docUrl: 'https://github.com/niu93/surge-modules/blob/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E8%82%AF%E5%BE%B7%E5%9F%BA/KFC-Skip-Launch-Ad.sgmodule',
+          srcUrl: 'https://github.com/niu93/surge-modules/blob/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E8%82%AF%E5%BE%B7%E5%9F%BA/KFC-Skip-Launch-Ad.sgmodule'
+        }
+      ];
+
+      function buildSurgeUrl(rawUrl) {
+        return 'surge:///install-module?url=' + encodeURIComponent(rawUrl);
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      const COPY_ICON = '<svg class="icon icon-copy" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>';
+      const CHECK_ICON = '<svg class="icon icon-check" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>';
+      const LAUNCH_ICON = '<svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.504 1.132a1 1 0 0 1 .37.98L8.8 6.5h4.2a1 1 0 0 1 .78 1.625l-6.5 8a1 1 0 0 1-1.754-.84l1.074-4.285H2.5a1 1 0 0 1-.78-1.625l6.5-8a1 1 0 0 1 1.284-.243Z"/></svg>';
+
+      function renderCard(mod, options = {}) {
+        const featured = Boolean(options.featured);
+        const codeId = (featured ? 'featured-url-' : 'url-') + mod.id;
+        const surgeHref = buildSurgeUrl(mod.rawUrl);
+        const headingTag = featured ? 'h2' : 'h3';
+
+        return `
+          <article class="card${featured ? ' card-featured' : ''}">
+            <div class="card-head">
+              <${headingTag} class="card-title">${escapeHtml(mod.name)}</${headingTag}>
+              <span class="badge">${escapeHtml(mod.version)}</span>
+            </div>
+            <p class="card-desc">${escapeHtml(mod.desc)}</p>
+            ${featured ? '<p class="meta-hint">已尝试自动唤起 Surge；若未弹出确认框，请点击下方按钮手动打开，或复制 Raw 地址在 Surge「模块」中安装。</p>' : ''}
+            <pre class="code-box" tabindex="0"><code id="${escapeHtml(codeId)}">${escapeHtml(mod.rawUrl)}</code></pre>
+            <div class="actions">
+              <a class="btn btn-primary" href="${escapeHtml(surgeHref)}">
+                ${LAUNCH_ICON}
+                <span>${featured ? '在 Surge 中打开并安装' : '一键导入 Surge'}</span>
+              </a>
+              <span class="copy">
+                <button type="button" class="btn btn-secondary copy-button" command="--copy" commandfor="${escapeHtml(codeId)}">
+                  ${COPY_ICON}
+                  ${CHECK_ICON}
+                  <span>复制链接</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+              <a class="btn btn-ghost" href="${escapeHtml(mod.docUrl)}" rel="noopener">说明文档</a>
+            </div>
+          </article>
+        `;
+      }
+
+      // 解析 URL 参数并做白名单校验，防止开放重定向
+      function resolveTarget() {
+        const params = new URLSearchParams(window.location.search);
+        const modParam = (params.get('module') || '').trim().toLowerCase();
+        const urlParam = (params.get('url') || '').trim();
+
+        if (modParam) {
+          const hit = MODULES.find(
+            (m) => m.id === modParam || m.aliases.includes(modParam)
+          );
+          if (hit) return { status: 'ok', module: hit };
+          return { status: 'invalid', reason: '未找到名为 “' + modParam + '” 的模块，请从下方列表中选择。' };
+        }
+
+        if (urlParam) {
+          const hit = MODULES.find((m) => m.rawUrl === urlParam);
+          if (hit) return { status: 'ok', module: hit };
+
+          let isAllowed = false;
+          try {
+            const parsed = new URL(urlParam);
+            const decodedPath = decodeURIComponent(parsed.pathname);
+            isAllowed =
+              parsed.origin === 'https://raw.githubusercontent.com' &&
+              parsed.pathname.startsWith('/niu93/surge-modules/main/') &&
+              parsed.pathname.endsWith('.sgmodule') &&
+              !parsed.pathname.includes('..') &&
+              !decodedPath.includes('..') &&
+              !parsed.search &&
+              !parsed.hash;
+          } catch {
+            isAllowed = false;
+          }
+
+          if (isAllowed) {
+            const filename = decodeURIComponent(urlParam.split('/').pop() || '自定义模块');
+            return {
+              status: 'ok',
+              module: {
+                id: 'custom',
+                name: filename,
+                version: '仓库模块',
+                desc: '来自 niu93/surge-modules 仓库的公开 Surge 模块。',
+                rawUrl: urlParam,
+                docUrl: 'https://github.com/niu93/surge-modules',
+                srcUrl: urlParam
+              }
+            };
+          }
+
+          return {
+            status: 'invalid',
+            reason: '为防止恶意中转，本页面仅允许导入 niu93/surge-modules 仓库内的 .sgmodule 文件。'
+          };
+        }
+
+        return { status: 'none' };
+      }
+
+      const featuredRoot = document.getElementById('featured-root');
+      const modulesList = document.getElementById('modules-list');
+      const target = resolveTarget();
+
+      if (target.status === 'ok') {
+        document.title = target.module.name + ' · Surge 一键导入';
+        featuredRoot.innerHTML = renderCard(target.module, { featured: true });
+        document.getElementById('modules-heading').textContent = '其他可用模块';
+        const rest = MODULES.filter((m) => m.rawUrl !== target.module.rawUrl);
+        modulesList.innerHTML = rest.map((m) => renderCard(m)).join('');
+
+        // 首帧渲染完成后自动尝试唤起 Surge，避免白屏闪跳
+        const surgeUri = buildSurgeUrl(target.module.rawUrl);
+        window.setTimeout(() => {
+          window.location.href = surgeUri;
+        }, 220);
+      } else {
+        if (target.status === 'invalid') {
+          featuredRoot.innerHTML = `
+            <article class="card card-alert" role="alert">
+              <h2 class="card-title">无法直接导入该链接</h2>
+              <p class="card-desc">${escapeHtml(target.reason)}</p>
+            </article>
+          `;
+        }
+        modulesList.innerHTML = MODULES.map((m) => renderCard(m)).join('');
+      }
+
+      // 剪贴板复制逻辑（遵循 Invoker Commands + Async Clipboard + 无障碍 live region 规范）
+      const timers = new WeakMap();
+      let lastMessage = '';
+
+      function legacyCopy(text) {
+        const previousFocus = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          previousFocus?.focus({ preventScroll: true });
+        }
+      }
+
+      function report(button, ok) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(timers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+
+        let message = ok ? '已复制' : '复制失败，请长按链接手动复制';
+        if (message === lastMessage) message += '\u00A0';
+        lastMessage = message;
+
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => {
+          tip.textContent = message;
+        });
+
+        timers.set(
+          button,
+          window.setTimeout(() => {
+            button.removeAttribute('data-copied');
+            button.removeAttribute('data-failed');
+            tip.textContent = '';
+          }, 2200)
+        );
+      }
+
+      async function copy(button, targetEl) {
+        const text = targetEl.matches('input, textarea')
+          ? targetEl.value
+          : targetEl.innerText.trim();
+        if (!text) return;
+
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else if (!legacyCopy(text)) {
+            throw new Error('Copy failed');
+          }
+          report(button, true);
+        } catch {
+          if (legacyCopy(text)) {
+            report(button, true);
+          } else {
+            report(button, false);
+          }
+        }
+      }
+
+      // 仅注册原生 CommandEvent 或降级 click 二选一，避免重复触发
+      if ('CommandEvent' in window) {
+        document.addEventListener(
+          'command',
+          (event) => {
+            if (event.command === '--copy' && event.source && event.target) {
+              copy(event.source, event.target);
+            }
+          },
+          true
+        );
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const targetId = button.getAttribute('commandfor');
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) copy(button, targetEl);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
