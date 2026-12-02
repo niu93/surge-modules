@@ -25,7 +25,6 @@
 | :--- | :---: | :--- |
 | **拼多多去广告与精简** | `v2.0.1` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=pinduoduo)** · [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md) · [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule) |
 | **高德地图去广告** | `v0.1.3` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** · [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) · [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
-| **肯德基去开屏广告** | `单模块版` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=kfc)** · [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E8%82%AF%E5%BE%B7%E5%9F%BA/KFC-Skip-Launch-Ad.sgmodule) |
 
 <details>
 <summary><strong>拼多多去广告与精简</strong>（<code>v2.0.1</code> · 复制 Raw 链接与功能详情）</summary>
@@ -57,20 +56,6 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 - 完整保留搜索、常用入口、通勤快捷条、足迹、语音包、车标及正常地图与打车功能。
 
 详细文档：[高德模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md)
-
-</details>
-
-<details>
-<summary><strong>肯德基去开屏广告</strong>（<code>单模块版</code> · 复制 Raw 链接与功能详情）</summary>
-
-```text
-https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E8%82%AF%E5%BE%B7%E5%9F%BA/KFC-Skip-Launch-Ad.sgmodule
-```
-
-- 清除肯德基动态开屏广告，自动加载同仓库配套脚本；
-- 仅拦截开屏下发接口，不影响点餐、菜单、订单与其他业务功能。
-
-源码文件：[KFC-Skip-Launch-Ad.sgmodule](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E8%82%AF%E5%BE%B7%E5%9F%BA/KFC-Skip-Launch-Ad.sgmodule)
 
 </details>
 
