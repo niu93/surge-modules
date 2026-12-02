@@ -61,7 +61,7 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 
 > [!TIP]
 > - 除特别说明外，同一个 App 只启用一份去广告模块，避免重复改写或规则冲突。
-> - 模块更新沿用固定 Raw 地址，不为版本递增更换订阅路径；首次启用或更新后如界面未即时刷新，清理 App 缓存并重启后台即可。
+> - 模块更新沿用固定 Raw 地址，不为版本递增更换订阅路径；首次启用或更新后如界面未即时刷新，请清理 App 缓存并重启后台（拼多多需卸载重装）。
 > - 需要集中导入或手机端一键复制，可直接打开 [Surge Modules 一键导入导航页](https://niu93.github.io/surge-modules/install.html)。
 
 ---
