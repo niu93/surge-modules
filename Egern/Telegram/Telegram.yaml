@@ -1,0 +1,27 @@
+name: Telegram 客户端跳转（Petergram）
+description: 将常见 Telegram 网页链接跳转到所选客户端，支持 Petergram。
+author: niu93
+env_schema:
+  CLIENT:
+    name: Telegram 客户端
+    default_value: Telegram
+    options:
+      - Telegram
+      - Nagram
+      - Swiftgram
+      - Turrit
+      - iMe
+      - Nicegram
+      - Lingogram
+      - Regram
+      - Petergram
+scriptings:
+  - http_request:
+      name: Telegram 链接跳转
+      match: '^https?://(t\.me|telegram\.me)/.+'
+      script_url: https://raw.githubusercontent.com/niu93/surge-modules/main/Egern/Telegram/TgRedirect.js
+      timeout: 10
+mitm:
+  hostnames:
+    - t.me
+    - telegram.me
