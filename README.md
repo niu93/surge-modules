@@ -1,30 +1,33 @@
 <div align="center">
 
-# Surge Modules
+# 晚风的代理模块主页
 
-**面向 Surge iOS / macOS 的去广告精简模块、分流规则与编写指南**
+**Proxy Modules · 个人维护的代理软件模块、分流规则与编写指南**
 
-[![Platform](https://img.shields.io/badge/Surge-iOS%20%2F%20macOS-0969DA?style=flat-square)](#去广告模块)
+[![Surge](https://img.shields.io/badge/Surge-iOS%20%2F%20macOS-0969DA?style=flat-square)](#surge)
+[![Egern](https://img.shields.io/badge/Egern-iOS-6E40C9?style=flat-square)](#egern)
 [![Scope](https://img.shields.io/badge/仅公开规则-无隐私数据-1A7F37?style=flat-square)](#免责声明)
 [![Install Hub](https://img.shields.io/badge/Pages-一键导入导航页-24292F?style=flat-square)](https://niu93.github.io/surge-modules/install.html)
 
-[去广告模块](#去广告模块) · [Rex 分流规则](#rex-分流规则) · [编写与维护](#编写与维护) · [免责声明](#免责声明)
+[Surge](#surge) / [Egern](#egern) / [编写与维护](#编写与维护) / [免责声明](#免责声明)
 
 </div>
 
 > [!NOTE]
-> 本仓库只发布公开规则、模块与教程，不包含个人配置、订阅地址、节点信息、抓包文件、账号数据或证书私钥。
+> 本仓库为个人维护的公开模块与规则主页，按 **代理软件 → 模块 / 分流** 组织；仅发布公开规则、模块、脚本与教程，不包含个人配置、订阅地址、节点信息、抓包文件、账号数据或证书私钥。
 
 ---
 
-## 去广告模块
+## Surge
+
+### 模块
 
 点击 **一键导入** 可通过本仓库 GitHub Pages 自动拉起 Surge 安装（无第三方中转）；也可以展开下方模块面板，直接点击代码块右上角复制固定 Raw 地址。
 
 | 模块 | 版本 | 快捷操作 |
 | :--- | :---: | :--- |
-| **拼多多去广告与精简** | `v2.0.1` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=pinduoduo)** · [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md) · [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule) |
-| **高德地图去广告** | `v0.1.3` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** · [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) · [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
+| **拼多多去广告与精简** | `v2.0.1` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=pinduoduo)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule) |
+| **高德地图去广告** | `v0.1.3` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
 
 <details>
 <summary><strong>拼多多去广告与精简</strong>（<code>v2.0.1</code> · 复制 Raw 链接与功能详情）</summary>
@@ -62,13 +65,10 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 > [!TIP]
 > - 除特别说明外，同一个 App 只启用一份去广告模块，避免重复改写或规则冲突。
 > - 模块更新沿用固定 Raw 地址，不为版本递增更换订阅路径；首次启用或更新后如界面未即时刷新，请清理 App 缓存并重启后台（拼多多需卸载重装）。
-> - 需要集中导入或手机端一键复制，可直接打开 [Surge Modules 一键导入导航页](https://niu93.github.io/surge-modules/install.html)。
 
----
+### 分流
 
-## Rex 分流规则
-
-面向 Surge 主配置的 `RULE-SET` 远程分流规则集（`v1.0.0`，共 25 条去重域名规则），不包含节点与完整配置，无需开启 MITM。
+**Rex 远程分流规则集**（`v1.0.0`，共 25 条去重域名规则），面向 Surge 主配置 `RULE-SET`，不包含节点与完整配置，无需开启 MITM。
 
 | 规则集 | 条目 | Raw 文件 |
 | :--- | :---: | :--- |
@@ -88,14 +88,49 @@ RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88
 
 ---
 
+## Egern
+
+### 模块
+
+点击 **一键导入** 可通过本仓库 GitHub Pages 自动拉起 Egern 安装，也可以展开下方模块面板复制固定 Raw 地址手动导入。
+
+| 模块 | 类型 | 快捷操作 |
+| :--- | :---: | :--- |
+| **Telegram 客户端跳转（Petergram）** | `脚本模块` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=egern-telegram)** / [模块源码](Egern/Telegram/Telegram.yaml) / [脚本源码](Egern/Telegram/TgRedirect.js) |
+
+<details>
+<summary><strong>Telegram 客户端跳转（Petergram）</strong>（复制 Raw 链接与功能详情）</summary>
+
+```text
+https://raw.githubusercontent.com/niu93/surge-modules/main/Egern/Telegram/Telegram.yaml
+```
+
+- 拦截 `t.me` 与 `telegram.me` 网页链接，通过 `302` 自动跳转到所选 Telegram 第三方客户端；
+- 内置 `CLIENT` 环境变量切换目标客户端，支持 `Telegram`（默认）、`Nagram`、`Swiftgram`、`Turrit`、`iMe`、`Nicegram`、`Lingogram`、`Regram`、`Petergram`；
+- 支持群组/频道邀请（`/+...`、`joinchat`）、贴纸包（`addstickers`）、分享链接（`share/url`）、用户名及帖子直达（兼容 `/s/` 预览路径）；
+- 需在 Egern 中开启 MITM 并信任证书（作用域仅限 `t.me`、`telegram.me`）。
+
+关联脚本：[TgRedirect.js](Egern/Telegram/TgRedirect.js)
+
+</details>
+
+### 分流
+
+> 暂未收录 Egern 专属分流规则，后续新增后将归类于此。
+
+---
+
 ## 编写与维护
+
+如需在手机端集中一键导入或复制链接，可直接打开 **[代理模块一键导入导航页](https://niu93.github.io/surge-modules/install.html)**。
 
 | 目录 | 说明 |
 | :--- | :--- |
-| [`surge/去广告/`](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/) | App 去广告与界面精简模块及脚本 |
-| [`surge/分流/`](surge/%E5%88%86%E6%B5%81/) | 远程 `RULE-SET` 分流规则集 |
+| [`surge/去广告/`](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/) | Surge 去广告与 App 精简模块及脚本 |
+| [`surge/分流/`](surge/%E5%88%86%E6%B5%81/) | Surge 远程 `RULE-SET` 分流规则集 |
 | [`surge/教程/`](surge/%E6%95%99%E7%A8%8B/) | [Surge 去广告模块编写指南](surge/%E6%95%99%E7%A8%8B/README.md) |
-| [`docs/`](docs/) | GitHub Pages 一键导入与规则复制静态页 |
+| [`Egern/`](Egern/) | Egern 功能模块与配套脚本 |
+| [`docs/`](docs/) | GitHub Pages 多代理软件一键导入导航页 |
 
 <details>
 <summary>查看仓库编写与维护原则</summary>
@@ -113,7 +148,7 @@ RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88
 
 ## 免责声明
 
-模块效果受 App 版本、接口变动、网络环境和 Surge 版本影响。启用 MITM 前请使用本机生成的 Surge CA，并按实际使用场景测试登录、推送、图片、视频、聊天、订单与支付等核心功能；如遇异常，请先停用对应模块对照排查。
+模块效果受 App 版本、接口变动、网络环境和代理软件版本影响。启用 MITM 前请使用本机生成的 CA 证书，并按实际使用场景测试登录、推送、图片、视频、聊天、订单与支付等核心功能；如遇异常，请先停用对应模块对照排查。
 
 ## 致谢
 
