@@ -1,0 +1,29 @@
+#!name=京东去广告与精简（v1.0.0）
+#!desc=过滤开屏配置、推广楼层与搜索推荐，隐藏商品页「直播讲解」入口并拦截直播详情接口及拉流域名。
+#!category=去广告
+#!requirement=CORE_VERSION>=20
+
+[Rule]
+# 拦截诊断上报与商品页直播拉流域名
+URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-matching
+DOMAIN,zt-pull-ai.jdcloud.com,REJECT
+DOMAIN,jdpull-las.jd.com,REJECT
+
+[URL Rewrite]
+# 拦截已识别的商品页直播详情接口
+(?i)^https?://api\.m\.jd\.com(?::443)?/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) _ reject
+
+[Map Local]
+# 屏蔽搜索热词、站点推送与统一推荐流
+(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=(searchBoxWord|stationPullService|uniformRecommend[06])(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Body Rewrite]
+# 隐藏商品页「直播讲解」浮标（带类型保护，未知结构原样保留）
+http-response-jq (?i)^https://api\.m\.jd\.com(?::443)?/client\.action\?(?:[^#]*&)?functionId=asyncWare(?:&|$) '. as $original | try (if (type == "object" and (.mergePatches | type) == "array") then .mergePatches |= map(if (type == "object" and (.data | type) == "object" and (.data.liveInfo | type) == "object" and (((try .data.liveInfo.controlByLiveIcon.newfloatMsg.text catch null) == "直播讲解") or ((try .data.liveInfo.firstFloatMsg catch null) == "直播讲解"))) then del(.data.liveInfo) else . end) else . end) catch $original'
+
+[Script]
+# 过滤开屏配置与推广楼层（上游来源：Reukix/ukix，固定到不可变 commit）
+jd-adblock = type=http-response,pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$),requires-body=true,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/Reukix/ukix/fce294fbce406f8cc26cf9062e94ee3e05e88898/js/adblock/jd.js
+
+[MITM]
+hostname = %APPEND% api.m.jd.com
