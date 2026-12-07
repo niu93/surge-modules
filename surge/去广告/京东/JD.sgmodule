@@ -1,29 +1,48 @@
-#!name=京东去广告与精简（v1.0.0）
-#!desc=过滤开屏配置、推广楼层与搜索推荐，隐藏商品页「直播讲解」入口并拦截直播详情接口及拉流域名。
+#!name=京东去广告与精简（v1.1.0）
+#!desc=过滤开屏配置、推广楼层与搜索推荐，隐藏商品页「直播讲解」入口并拦截直播详情接口及拉流域名，支持在「编辑参数」中按需开关各项功能。
 #!category=去广告
 #!requirement=CORE_VERSION>=20
+#!arguments=隐藏直播讲解:,拦截直播详情接口:,拦截直播拉流域名:,屏蔽搜索热词:,屏蔽站点推送:,屏蔽统一推荐流:,过滤开屏与推广楼层:,拦截诊断上报:
+#!arguments-desc=所有开关统一规则：留空 = 开启（默认隐藏/拦截），填写 # = 关闭（恢复显示/放行）。\n\n1. 隐藏直播讲解：隐藏商品页「直播讲解」浮标（asyncWare）\n2. 拦截直播详情接口：拦截商品页直播详情接口（liveBasicDetailV12010 / liveSimpleDetailV1206）\n3. 拦截直播拉流域名：拦截商品页直播拉流域名（zt-pull-ai.jdcloud.com / jdpull-las.jd.com）\n4. 屏蔽搜索热词：屏蔽首页搜索框轮播热词（searchBoxWord）\n5. 屏蔽站点推送：屏蔽站点推送接口（stationPullService）\n6. 屏蔽统一推荐流：屏蔽 uniformRecommend0 / uniformRecommend6（如影响 0.01 元红包半屏商详或凑单流，可单独填 # 关闭）\n7. 过滤开屏与推广楼层：通过上游 jd.js 过滤开屏配置与推广楼层\n8. 拦截诊断上报：拦截 jddebug.com 诊断上报请求
 
 [Rule]
-# 拦截诊断上报与商品页直播拉流域名
-URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-matching
-DOMAIN,zt-pull-ai.jdcloud.com,REJECT
-DOMAIN,jdpull-las.jd.com,REJECT
+# 拦截京东诊断上报
+{{{拦截诊断上报}}}URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com(?::80)?\/diagnose\?",REJECT,extended-matching
+
+# 拦截商品页直播拉流域名
+{{{拦截直播拉流域名}}}DOMAIN,zt-pull-ai.jdcloud.com,REJECT
+{{{拦截直播拉流域名}}}DOMAIN,jdpull-las.jd.com,REJECT
+
+[Header Rewrite]
+# 剥离京东 16.2+ 网关响应加密协商与字典压缩头（dcb），避免回包无法被 jq 与脚本解析
+http-request (?i)^https?://api\.m\.jd\.com(?::443)?/ header-del j-e-c
+http-request (?i)^https?://api\.m\.jd\.com(?::443)?/ header-del J-E-C
+http-request (?i)^https?://api\.m\.jd\.com(?::443)?/ header-del j-e-h
+http-request (?i)^https?://api\.m\.jd\.com(?::443)?/ header-del J-E-H
+http-request (?i)^https?://api\.m\.jd\.com(?::443)?/ header-del available-dictionary
+http-request (?i)^https?://api\.m\.jd\.com(?::443)?/ header-del Available-Dictionary
 
 [URL Rewrite]
 # 拦截已识别的商品页直播详情接口
-(?i)^https?://api\.m\.jd\.com(?::443)?/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) _ reject
+{{{拦截直播详情接口}}}(?i)^https?://api\.m\.jd\.com(?::443)?/client\.action\?(?:[^#]*&)?functionId=(?:liveBasicDetailV12010|liveSimpleDetailV1206)(?:&|$) _ reject
 
 [Map Local]
-# 屏蔽搜索热词、站点推送与统一推荐流
-(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=(searchBoxWord|stationPullService|uniformRecommend[06])(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 屏蔽搜索框轮播热词
+{{{屏蔽搜索热词}}}(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=searchBoxWord(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 屏蔽站点推送
+{{{屏蔽站点推送}}}(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=stationPullService(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 屏蔽统一推荐流
+{{{屏蔽统一推荐流}}}(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action\?(?:[^#?&]+&)*functionId=uniformRecommend[06](?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
 # 隐藏商品页「直播讲解」浮标（带类型保护，未知结构原样保留）
-http-response-jq (?i)^https://api\.m\.jd\.com(?::443)?/client\.action\?(?:[^#]*&)?functionId=asyncWare(?:&|$) '. as $original | try (if (type == "object" and (.mergePatches | type) == "array") then .mergePatches |= map(if (type == "object" and (.data | type) == "object" and (.data.liveInfo | type) == "object" and (((try .data.liveInfo.controlByLiveIcon.newfloatMsg.text catch null) == "直播讲解") or ((try .data.liveInfo.firstFloatMsg catch null) == "直播讲解"))) then del(.data.liveInfo) else . end) else . end) catch $original'
+{{{隐藏直播讲解}}}http-response-jq (?i)^https://api\.m\.jd\.com(?::443)?/client\.action\?(?:[^#]*&)?functionId=asyncWare(?:&|$) '. as $original | try (if (type == "object" and (.mergePatches | type) == "array") then .mergePatches |= map(if (type == "object" and (.data | type) == "object" and (.data.liveInfo | type) == "object" and (((try .data.liveInfo.controlByLiveIcon.newfloatMsg.text catch null) == "直播讲解") or ((try .data.liveInfo.firstFloatMsg catch null) == "直播讲解"))) then del(.data.liveInfo) else . end) else . end) catch $original'
 
 [Script]
 # 过滤开屏配置与推广楼层（上游来源：Reukix/ukix，固定到不可变 commit）
-jd-adblock = type=http-response,pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$),requires-body=true,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/Reukix/ukix/fce294fbce406f8cc26cf9062e94ee3e05e88898/js/adblock/jd.js
+{{{过滤开屏与推广楼层}}}jd-adblock = type=http-response,pattern=(?i)^https:\/\/api\.m\.jd\.com(?::443)?\/client\.action(?:\?|$),requires-body=true,max-size=2097152,timeout=5,script-path=https://raw.githubusercontent.com/Reukix/ukix/fce294fbce406f8cc26cf9062e94ee3e05e88898/js/adblock/jd.js
 
 [MITM]
 hostname = %APPEND% api.m.jd.com
