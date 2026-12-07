@@ -70,7 +70,7 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule
 ```
 
-- 支持在 Surge「编辑参数」中按需单独开关 8 项功能（留空开启，填 `#` 关闭）；
+- 支持在 Surge「编辑参数」中按需单独开关 8 项功能（保持默认开启，改为 `#` 关闭）；
 - 过滤开屏配置、推广楼层、搜索热词、站点推送与统一推荐流（上游脚本固定至不可变 commit）；
 - 隐藏商品页「直播讲解」浮标，拦截直播详情接口（`liveBasicDetailV12010` / `liveSimpleDetailV1206`）与两个直播拉流域名；
 - 剥离 `j-e-c` / `j-e-h` 与 `available-dictionary` 请求头提升京东 16.2+ 命中率，直播讲解改写采用带类型保护的原生 `jq`。
