@@ -28,6 +28,7 @@
 | :--- | :---: | :--- |
 | **拼多多去广告与精简** | `v2.0.1` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=pinduoduo)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule) |
 | **高德地图去广告** | `v0.1.5` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
+| **京东去广告与精简** | `v1.0.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=jd)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule) |
 
 <details>
 <summary><strong>拼多多去广告与精简</strong>（<code>v2.0.1</code> · 复制 Raw 链接与功能详情）</summary>
@@ -59,6 +60,22 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 - 完整保留搜索、常用入口、通勤快捷条、足迹、语音包、车标及正常地图与打车功能。
 
 详细文档：[高德模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md)
+
+</details>
+
+<details>
+<summary><strong>京东去广告与精简</strong>（<code>v1.0.0</code> · 复制 Raw 链接与功能详情）</summary>
+
+```text
+https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule
+```
+
+- 过滤开屏配置、推广楼层、搜索热词与推荐流（上游脚本固定至不可变 commit）；
+- 隐藏商品页「直播讲解」浮标，拦截已识别的直播详情接口（`liveBasicDetailV12010` / `liveSimpleDetailV1206`）；
+- 拦截诊断上报与两个商品页直播拉流域名（`zt-pull-ai.jdcloud.com`、`jdpull-las.jd.com`）；
+- 商品页直播讲解改写采用带类型保护的原生 `jq`，正常业务响应原样放行。
+
+详细文档：[京东模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md)
 
 </details>
 
