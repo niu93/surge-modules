@@ -1,6 +1,6 @@
-# 京东去广告与精简模块（v1.1.0）
+# 京东去广告与精简模块（v2.0.0）
 
-融合原有京东去广告规则与商品页「直播讲解」隐藏规则，用于过滤开屏配置、推广楼层、搜索推荐，同时隐藏商品页直播讲解入口并阻止直播流加载；支持在 Surge 模块的「编辑参数」中按需单独开启或关闭各项功能。
+以开源项目 `JDPure`（v19）为深度精简底座，并融合商品页「直播讲解」浮标隐藏、直播详情接口拦截与拉流域名阻断；同时适用于京东与京东外卖 App。
 
 ## 安装地址
 
@@ -10,35 +10,41 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 
 ## 参数开关说明
 
-在 Surge 中点击本模块的「编辑参数」，所有开关均采用统一规则：**保持默认值 = 开启（默认隐藏/拦截）**，**改为 `#` = 关闭（恢复显示/放行）**，关闭后对应规则行不会加载；恢复开启只需还原默认值即可。
+在 Surge 中点击本模块的「编辑参数」，提供 6 项可配置参数：
+
+### 1. 界面保留开关（`1` = 保留，`0` = 隐藏）
+这 3 项既可以在 Surge「编辑参数」里修改，也可以直接在京东 App 内进入 **「我的 → 设置 → 去广告设置」** 拨动开关（App 内保存的设置优先级高于模块参数）。
+
+| 参数名 | 默认值 | 说明 |
+| :--- | :---: | :--- |
+| `顶栏保留特价` | `1`（保留） | `1` = 首页顶栏保留「特价」，`0` = 去掉 |
+| `顶栏保留新品` | `0`（隐藏） | `1` = 首页顶栏加上「新品」，`0` = 不要 |
+| `我的保留钱包` | `0`（隐藏） | `1` = 京东和京东外卖「我的」页保留钱包栏（白条/金条/银行卡/钱包），`0` = 去掉 |
+
+### 2. 商品页直播开关（保持默认值 = 开启，改为 `#` = 关闭）
+关闭后对应规则行不会加载；恢复开启点击恢复默认值即可。
 
 | 参数名 | 默认值（开启） | 说明 |
 | :--- | :---: | :--- |
 | `隐藏直播讲解` | `http-response-jq` | 隐藏商品页「直播讲解」浮标（`asyncWare`） |
 | `拦截直播详情接口` | `^http` | 拦截直播详情接口（`liveBasicDetailV12010` / `liveSimpleDetailV1206`） |
 | `拦截直播拉流域名` | `DOMAIN` | 拦截商品页两个直播拉流域名（`zt-pull-ai.jdcloud.com` / `jdpull-las.jd.com`） |
-| `屏蔽搜索热词` | `^https` | 屏蔽首页搜索框轮播热词（`searchBoxWord`） |
-| `屏蔽站点推送` | `^https` | 屏蔽站点推送接口（`stationPullService`） |
-| `屏蔽统一推荐流` | `^https` | 屏蔽 `uniformRecommend0` / `uniformRecommend6`（如影响 0.01 元红包半屏商详或凑单流，可单独改为 `#` 关闭） |
-| `过滤开屏与推广楼层` | `jd-adblock` | 通过上游 `jd.js` 过滤开屏配置与推广楼层 |
-| `拦截诊断上报` | `URL-REGEX` | 拦截 `jddebug.com` 诊断上报请求 |
 
 ## 主要内容
 
-- **规则拦截（`[Rule]`）**：拦截 `jddebug.com` 诊断上报，以及商品页直播拉流域名 `zt-pull-ai.jdcloud.com`、`jdpull-las.jd.com`。
-- **请求头清理（`[Header Rewrite]`）**：移除 `api.m.jd.com` 请求中的 `j-e-c` / `j-e-h` 响应加密协商头与 `available-dictionary` 字典压缩头，避免京东 16.2+ 回包加密或采用 `dcb` 压缩导致 `jq` 与脚本无法解析。
-- **直播详情拦截（`[URL Rewrite]`）**：拒绝 `api.m.jd.com/client.action` 中 `functionId` 为 `liveBasicDetailV12010` / `liveSimpleDetailV1206` 的直播详情请求。
-- **推荐屏蔽（`[Map Local]`）**：拆分独立规则分别屏蔽 `searchBoxWord`、`stationPullService`、`uniformRecommend0` / `uniformRecommend6`。
-- **直播讲解隐藏（`[Body Rewrite]`）**：对 `functionId=asyncWare` 响应使用带类型保护的原生 `jq`，当 `mergePatches` 中条目包含「直播讲解」标识时移除 `data.liveInfo`，其余正常业务数据原样保留。
-- **开屏与推广楼层清理（`[Script]`）**：调用固定到不可变 commit（`fce294f`）的上游 `jd.js` 过滤开屏配置与推广楼层，兼容明文与 Base64 响应。
+- **网络与协议控制（`[Rule]` / `[Host]`）**：阻断核心 API 网关 443 非 HTTPS 私有长连接、QUIC 与京东系 HTTPDNS，拦截广告 DSP 域名与商品页直播拉流域名（置于 `jd.com` 直连规则之前），将 `*.jddebug.com` 解析至 `0.0.0.0`。
+- **请求头清理（`[Header Rewrite]`）**：剥离 `j-e-c` / `j-e-h` 响应加密协商头与 `available-dictionary`（防止服务端返回 `dcb` 字典压缩导致脚本与 `jq` 无法解析）。
+- **直播详情拦截（`[URL Rewrite]`）**：拒绝 `liveBasicDetailV12010` / `liveSimpleDetailV1206` 直播详情请求。
+- **高频日志与角标屏蔽（`[Map Local]`）**：本地 0ms 响应曝光/点击/监控日志，屏蔽广告弹窗、底栏角标气泡、搜索框热词、购物车砸金蛋悬浮挂件。
+- **商品页直播讲解隐藏（`[Body Rewrite]`）**：对 `functionId=asyncWare` 使用带类型保护的原生 `jq`，移除「直播讲解」浮标对应的 `data.liveInfo`，其余业务数据原样保留。
+- **深度界面精简与 App 内设置页（`[Script]`）**：调用固定至不可变 commit（`3690331`）的 `JDPure.v18.js`，精简首页图标/搜索热榜/秒送常点/外卖插播横幅/我的页气泡与秒送券/商品页红包过期黄条与分享「领福利」等（注：底栏「逛」为主程序写死，网络层无法隐藏）。
 
 ## 使用说明
 
 1. 在 Surge 模块管理中安装上述地址，确保开启 Rewrite、Scripting 与 MITM，并信任本机 Surge CA。
-2. 同一个 App 请只启用这一份京东去广告模块，安装后请停用原有旧版「京东去广告」，避免重复改写冲突。
-3. 修改模块参数后，如页面仍残留旧浮标或缓存，请彻底划掉京东后台后重新打开。
+2. 同一个 App 请只启用这一份京东去广告模块，避免与其他京东模块冲突。
+3. 更新模块或调整参数后，请彻底划掉京东后台后重新打开；如旧浮标/布局残留，可清一次 App 缓存再重进。
 
 ## 来源与致谢
 
-- 开屏与推广楼层清理脚本来自上游项目 [Reukix/ukix](https://github.com/Reukix/ukix)（已固定至不可变 commit `fce294fbce406f8cc26cf9062e94ee3e05e88898`），许可与版权归原作者所有。
-- 京东 16.2+ 剥离 `j-e-c` / `j-e-h` / `available-dictionary` 请求头与 `uniformRecommend` 凑单影响说明参考自 [Hey-sayiwanna/Surge-Modules](https://github.com/Hey-sayiwanna/Surge-Modules)。
+- 深度精简底座与 `JDPure.v18.js` 脚本来自上游项目 [Hey-sayiwanna/Surge-Modules](https://github.com/Hey-sayiwanna/Surge-Modules)（已审查无外发隐私行为，并固定至不可变 commit `3690331791750dc39d27376e426d750ae7ee9724`），许可与版权归原作者所有。
