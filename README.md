@@ -27,7 +27,7 @@
 | 模块 | 版本 | 快捷操作 |
 | :--- | :---: | :--- |
 | **拼多多去广告与精简** | `v2.0.1` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=pinduoduo)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule) |
-| **高德地图去广告** | `v0.1.3` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
+| **高德地图去广告** | `v0.1.4` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
 
 <details>
 <summary><strong>拼多多去广告与精简</strong>（<code>v2.0.1</code> · 复制 Raw 链接与功能详情）</summary>
@@ -47,14 +47,14 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 </details>
 
 <details>
-<summary><strong>高德地图去广告</strong>（<code>v0.1.3</code> · 复制 Raw 链接与功能详情）</summary>
+<summary><strong>高德地图去广告</strong>（<code>v0.1.4</code> · 复制 Raw 链接与功能详情）</summary>
 
 ```text
 https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule
 ```
 
 - 清理开屏广告、首页天气、优惠卡、推荐图文、榜单及分类栏；
-- 清理打车页活动弹窗、优惠气泡、营销浮标、券包及会员展示；
+- 清理打车页活动弹窗、优惠气泡、营销浮标、任务卡、券包及会员展示；
 - 精简「我的」页面多余推广入口、任务、好友动态与推荐内容；
 - 完整保留搜索、常用入口、通勤快捷条、足迹、语音包、车标及正常地图与打车功能。
 
