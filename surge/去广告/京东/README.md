@@ -10,18 +10,18 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 
 ## 参数开关说明
 
-在 Surge 中点击本模块的「编辑参数」，所有开关均采用统一规则：**留空 = 开启（默认隐藏/拦截）**，**填写 `#` = 关闭（恢复显示/放行）**，关闭后对应规则行不会加载。
+在 Surge 中点击本模块的「编辑参数」，所有开关均采用统一规则：**保持默认值 = 开启（默认隐藏/拦截）**，**改为 `#` = 关闭（恢复显示/放行）**，关闭后对应规则行不会加载；恢复开启只需还原默认值即可。
 
-| 参数名 | 默认值 | 说明 |
+| 参数名 | 默认值（开启） | 说明 |
 | :--- | :---: | :--- |
-| `隐藏直播讲解` | 留空（开启） | 隐藏商品页「直播讲解」浮标（`asyncWare`） |
-| `拦截直播详情接口` | 留空（开启） | 拦截直播详情接口（`liveBasicDetailV12010` / `liveSimpleDetailV1206`） |
-| `拦截直播拉流域名` | 留空（开启） | 拦截商品页两个直播拉流域名（`zt-pull-ai.jdcloud.com` / `jdpull-las.jd.com`） |
-| `屏蔽搜索热词` | 留空（开启） | 屏蔽首页搜索框轮播热词（`searchBoxWord`） |
-| `屏蔽站点推送` | 留空（开启） | 屏蔽站点推送接口（`stationPullService`） |
-| `屏蔽统一推荐流` | 留空（开启） | 屏蔽 `uniformRecommend0` / `uniformRecommend6`（如影响 0.01 元红包半屏商详或凑单流，可单独填 `#` 关闭） |
-| `过滤开屏与推广楼层` | 留空（开启） | 通过上游 `jd.js` 过滤开屏配置与推广楼层 |
-| `拦截诊断上报` | 留空（开启） | 拦截 `jddebug.com` 诊断上报请求 |
+| `隐藏直播讲解` | `http-response-jq` | 隐藏商品页「直播讲解」浮标（`asyncWare`） |
+| `拦截直播详情接口` | `^http` | 拦截直播详情接口（`liveBasicDetailV12010` / `liveSimpleDetailV1206`） |
+| `拦截直播拉流域名` | `DOMAIN` | 拦截商品页两个直播拉流域名（`zt-pull-ai.jdcloud.com` / `jdpull-las.jd.com`） |
+| `屏蔽搜索热词` | `^https` | 屏蔽首页搜索框轮播热词（`searchBoxWord`） |
+| `屏蔽站点推送` | `^https` | 屏蔽站点推送接口（`stationPullService`） |
+| `屏蔽统一推荐流` | `^https` | 屏蔽 `uniformRecommend0` / `uniformRecommend6`（如影响 0.01 元红包半屏商详或凑单流，可单独改为 `#` 关闭） |
+| `过滤开屏与推广楼层` | `jd-adblock` | 通过上游 `jd.js` 过滤开屏配置与推广楼层 |
+| `拦截诊断上报` | `URL-REGEX` | 拦截 `jddebug.com` 诊断上报请求 |
 
 ## 主要内容
 
