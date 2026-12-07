@@ -28,7 +28,7 @@
 | :--- | :---: | :--- |
 | **拼多多去广告与精简** | `v2.0.1` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=pinduoduo)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule) |
 | **高德地图去广告** | `v0.1.5` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
-| **京东去广告与精简** | `v1.0.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=jd)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule) |
+| **京东去广告与精简** | `v1.1.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=jd)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule) |
 
 <details>
 <summary><strong>拼多多去广告与精简</strong>（<code>v2.0.1</code> · 复制 Raw 链接与功能详情）</summary>
@@ -64,16 +64,16 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 </details>
 
 <details>
-<summary><strong>京东去广告与精简</strong>（<code>v1.0.0</code> · 复制 Raw 链接与功能详情）</summary>
+<summary><strong>京东去广告与精简</strong>（<code>v1.1.0</code> · 复制 Raw 链接与功能详情）</summary>
 
 ```text
 https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule
 ```
 
-- 过滤开屏配置、推广楼层、搜索热词与推荐流（上游脚本固定至不可变 commit）；
-- 隐藏商品页「直播讲解」浮标，拦截已识别的直播详情接口（`liveBasicDetailV12010` / `liveSimpleDetailV1206`）；
-- 拦截诊断上报与两个商品页直播拉流域名（`zt-pull-ai.jdcloud.com`、`jdpull-las.jd.com`）；
-- 商品页直播讲解改写采用带类型保护的原生 `jq`，正常业务响应原样放行。
+- 支持在 Surge「编辑参数」中按需单独开关 8 项功能（留空开启，填 `#` 关闭）；
+- 过滤开屏配置、推广楼层、搜索热词、站点推送与统一推荐流（上游脚本固定至不可变 commit）；
+- 隐藏商品页「直播讲解」浮标，拦截直播详情接口（`liveBasicDetailV12010` / `liveSimpleDetailV1206`）与两个直播拉流域名；
+- 剥离 `j-e-c` / `j-e-h` 与 `available-dictionary` 请求头提升京东 16.2+ 命中率，直播讲解改写采用带类型保护的原生 `jq`。
 
 详细文档：[京东模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md)
 
