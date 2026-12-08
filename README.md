@@ -29,6 +29,7 @@
 | **拼多多去广告与精简** | `v2.0.1` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=pinduoduo)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule) |
 | **高德地图去广告** | `v0.1.5` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
 | **京东去广告与精简** | `v2.0.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=jd)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule) |
+| **Local Device Loopback** | `工具` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=local-device-loopback)** / [说明](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/README.md) / [源码](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/LocalDeviceLoopback.sgmodule) |
 
 <details>
 <summary><strong>拼多多去广告与精简</strong>（<code>v2.0.1</code> · 复制 Raw 链接与功能详情）</summary>
@@ -76,6 +77,20 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 - 阻断核心网关私有长连接、QUIC、HTTPDNS 并剥离 `j-e-c` / `available-dictionary` 请求头保障规则命中。
 
 详细文档：[京东模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md)
+
+</details>
+
+<details>
+<summary><strong>Local Device Loopback</strong>（<code>工具</code> · 复制 Raw 链接与功能详情）</summary>
+
+```text
+https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/LocalDeviceLoopback.sgmodule
+```
+
+- 将 `10.7.0.1/32` 纳入 Surge TUN 路由，并通过 `[IP Rewrite]` 的 `reflect` 反射回本机；
+- 供 iOS 本地开发与调试工具（如 SideStore 等）在开启 Surge 时完成本机回环通信，无需 MITM。
+
+详细文档：[Local Device Loopback 说明](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/README.md)
 
 </details>
 
@@ -144,6 +159,7 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/Egern/Telegram/Telegr
 | 目录 | 说明 |
 | :--- | :--- |
 | [`surge/去广告/`](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/) | Surge 去广告与 App 精简模块及脚本 |
+| [`surge/工具/`](surge/%E5%B7%A5%E5%85%B7/) | Surge 网络与本机辅助工具模块 |
 | [`surge/分流/`](surge/%E5%88%86%E6%B5%81/) | Surge 远程 `RULE-SET` 分流规则集 |
 | [`surge/教程/`](surge/%E6%95%99%E7%A8%8B/) | [Surge 去广告模块编写指南](surge/%E6%95%99%E7%A8%8B/README.md) |
 | [`Egern/`](Egern/) | Egern 功能模块与配套脚本 |
