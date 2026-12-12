@@ -1,0 +1,16 @@
+#!name=盒马去广告（v1.0.0）
+#!desc=移除开屏广告与弹窗广告，精简首页、搜索页、购物车页与我的页；支持在「编辑参数」中自定义隐藏我的页会员卡与工具栏。
+#!category=去广告
+#!arguments=我的页隐藏会员卡:1,我的页隐藏工具栏:1
+#!arguments-desc=输入数字控制（1=隐藏，0=显示；亦兼容 true/false）：\n1. 我的页隐藏会员卡：默认 1，移除我的页「会员中心入口」，改为 0 恢复显示。\n2. 我的页隐藏工具栏：默认 1，移除收货地址/客服小蜜/发票中心等「常用工具栏」，改为 0 恢复显示。
+
+[Script]
+盒马开屏 = type=http-response,pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/,requires-body=1,max-size=2097152,binary-body-mode=0,timeout=15,script-path=https://raw.githubusercontent.com/niu93/surge-modules/4ae9a636320fd00cfa22c3f18ec6fd5880b47249/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.js
+盒马首页 = type=http-response,pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryindexpage\/,requires-body=1,max-size=2097152,binary-body-mode=0,timeout=15,argument="mine_hide_member_card={{{我的页隐藏会员卡}}}&mine_hide_toolbar={{{我的页隐藏工具栏}}}",script-path=https://raw.githubusercontent.com/niu93/surge-modules/4ae9a636320fd00cfa22c3f18ec6fd5880b47249/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.js
+盒马搜索页 = type=http-response,pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysearchpage\/,requires-body=1,max-size=2097152,binary-body-mode=0,timeout=15,argument="mine_hide_member_card={{{我的页隐藏会员卡}}}&mine_hide_toolbar={{{我的页隐藏工具栏}}}",script-path=https://raw.githubusercontent.com/niu93/surge-modules/4ae9a636320fd00cfa22c3f18ec6fd5880b47249/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.js
+盒马搜索底纹词 = type=http-response,pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.sg\.querysinglescene\/,requires-body=1,max-size=2097152,binary-body-mode=0,timeout=15,argument="mine_hide_member_card={{{我的页隐藏会员卡}}}&mine_hide_toolbar={{{我的页隐藏工具栏}}}",script-path=https://raw.githubusercontent.com/niu93/surge-modules/4ae9a636320fd00cfa22c3f18ec6fd5880b47249/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.js
+盒马我的页 = type=http-response,pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querymypage\/,requires-body=1,max-size=2097152,binary-body-mode=0,timeout=15,argument="mine_hide_member_card={{{我的页隐藏会员卡}}}&mine_hide_toolbar={{{我的页隐藏工具栏}}}",script-path=https://raw.githubusercontent.com/niu93/surge-modules/4ae9a636320fd00cfa22c3f18ec6fd5880b47249/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.js
+盒马底部瀑布流 = type=http-response,pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querytabfeedstream\/,requires-body=1,max-size=2097152,binary-body-mode=0,timeout=15,argument="mine_hide_member_card={{{我的页隐藏会员卡}}}&mine_hide_toolbar={{{我的页隐藏工具栏}}}",script-path=https://raw.githubusercontent.com/niu93/surge-modules/4ae9a636320fd00cfa22c3f18ec6fd5880b47249/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.js
+
+[MITM]
+hostname = %APPEND% acs-m.freshippo.com
