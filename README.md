@@ -30,7 +30,7 @@
 | **高德地图去广告** | `v0.1.5` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
 | **京东去广告与精简** | `v2.0.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=jd)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule) |
 | **盒马去广告** | `v1.0.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=freshippo)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.sgmodule) |
-| **Local Device Loopback** | `工具` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=local-device-loopback)** / [说明](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/README.md) / [源码](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/LocalDeviceLoopback.sgmodule) |
+| **Local Device Loopback** | `工具 · 限旧版` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=local-device-loopback)** / [说明](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/README.md) / [源码](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/LocalDeviceLoopback.sgmodule) |
 | **Telegram 客户端跳转（Petergram）** | `v1.1.2` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=surge-telegram)** / [模块源码](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.sgmodule) / [脚本源码](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.js) |
 
 <details>
@@ -99,12 +99,13 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 </details>
 
 <details>
-<summary><strong>Local Device Loopback</strong>（<code>工具</code> · 复制 Raw 链接与功能详情）</summary>
+<summary><strong>Local Device Loopback</strong>（<code>工具 · 限旧版</code> · 复制 Raw 链接与功能详情）</summary>
 
 ```text
 https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/LocalDeviceLoopback.sgmodule
 ```
 
+- **版本限制**：已在最新代理软件中失效，仅支持 Surge 商店版 `6.0.1`、测试版 `6.100（4035）` 使用；
 - 将 `10.7.0.1/32` 纳入 Surge TUN 路由，并通过 `[IP Rewrite]` 的 `reflect` 反射回本机；
 - 供 iOS 本地开发与调试工具（如 SideStore 等）在开启 Surge 时完成本机回环通信，无需 MITM。
 
