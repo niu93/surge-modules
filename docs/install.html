@@ -719,6 +719,17 @@ RULE-SET,https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%88
           docLabel: '说明文档'
         },
         {
+          id: 'surge-telegram',
+          app: 'surge',
+          aliases: ['surge-tg', 'surge-petergram', 'telegram-petergram'],
+          name: 'Telegram 客户端跳转（Petergram）',
+          version: 'v1.1.2',
+          desc: '将常见 t.me / telegram.me 网页链接（仅 HTTP GET）通过 302 跳转到所选客户端；在 Surge 编辑参数输入数字切换 CLIENT（0=Telegram 默认不跳，1=Petergram，2~8 对应其余 7 款客户端，兼容英文名）；/s/ 预览、保留路径与未知参数均安全透传。',
+          rawUrl: RAW_PREFIX + 'surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.sgmodule',
+          docUrl: 'https://github.com/niu93/surge-modules/blob/main/surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.sgmodule',
+          docLabel: '查看源码'
+        },
+        {
           id: 'egern-telegram',
           app: 'egern',
           aliases: ['telegram', 'tg', 'petergram'],
