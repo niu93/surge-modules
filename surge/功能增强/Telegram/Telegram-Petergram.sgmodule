@@ -1,0 +1,10 @@
+#!name=Telegram 客户端跳转（Petergram）
+#!desc=将 t.me 与 telegram.me 链接跳转到所选 Telegram 客户端，默认 Telegram 不重定向。
+#!arguments=CLIENT:Telegram
+#!arguments-desc=客户端可选 Telegram、Nagram、Swiftgram、Turrit、iMe、Nicegram、Lingogram、Regram、Petergram；默认 Telegram。
+
+[Script]
+Telegram-Petergram = type=http-request,pattern=^https?://(?:t\.me|telegram\.me)/.+,script-path=Telegram-Petergram.js,argument="{{{CLIENT}}}",timeout=10
+
+[MITM]
+hostname = %APPEND% t.me, telegram.me
