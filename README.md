@@ -30,6 +30,7 @@
 | **高德地图去广告** | `v0.1.5` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
 | **京东去广告与精简** | `v2.0.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=jd)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule) |
 | **Local Device Loopback** | `工具` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=local-device-loopback)** / [说明](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/README.md) / [源码](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/LocalDeviceLoopback.sgmodule) |
+| **Telegram 客户端跳转（Petergram）** | `v1.1.2` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=surge-telegram)** / [模块源码](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.sgmodule) / [脚本源码](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.js) |
 
 <details>
 <summary><strong>拼多多去广告与精简</strong>（<code>v2.0.1</code> · 复制 Raw 链接与功能详情）</summary>
@@ -91,6 +92,22 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%B7%A5%E5%85
 - 供 iOS 本地开发与调试工具（如 SideStore 等）在开启 Surge 时完成本机回环通信，无需 MITM。
 
 详细文档：[Local Device Loopback 说明](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/README.md)
+
+</details>
+
+<details>
+<summary><strong>Telegram 客户端跳转（Petergram）</strong>（<code>v1.1.2</code> · 复制 Raw 链接与功能详情）</summary>
+
+```text
+https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.sgmodule
+```
+
+- 拦截 `t.me` 与 `telegram.me` 的 `HTTP GET` 请求，按模块参数通过 `302` 跳转到所选 Telegram 客户端（MITM 作用域仅限 `t.me`、`telegram.me`，脚本固定至不可变 commit）；
+- 支持在 Surge「编辑参数」中输入数字切换 `CLIENT`：`0`=Telegram（默认不重定向）、`1`=Petergram、`2`=Nagram、`3`=Swiftgram、`4`=Turrit、`5`=iMe、`6`=Nicegram、`7`=Lingogram、`8`=Regram（兼容大小写不敏感英文名）；
+- 支持公开用户名/频道/帖子（含白名单参数 `start` / `startapp` / `startgroup` / `startchannel` / `admin` / `single` / `comment`）、手机号（`/+...`）、群邀请（`/+...`、`joinchat`）、贴纸包（`addstickers`）与分享链接（`share/url`，忽略 `utm_*`）；
+- 保守白名单策略：`/s/...` 网页预览、官方保留路径、私密频道 `/c/...`、话题及未知/异常参数均原样透传。
+
+关联源码：[Telegram-Petergram.sgmodule](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.sgmodule) / [Telegram-Petergram.js](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.js)
 
 </details>
 
@@ -159,6 +176,7 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/Egern/Telegram/Telegr
 | 目录 | 说明 |
 | :--- | :--- |
 | [`surge/去广告/`](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/) | Surge 去广告与 App 精简模块及脚本 |
+| [`surge/功能增强/`](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/) | Surge 功能增强模块与配套脚本 |
 | [`surge/工具/`](surge/%E5%B7%A5%E5%85%B7/) | Surge 网络与本机辅助工具模块 |
 | [`surge/分流/`](surge/%E5%88%86%E6%B5%81/) | Surge 远程 `RULE-SET` 分流规则集 |
 | [`surge/教程/`](surge/%E6%95%99%E7%A8%8B/) | [Surge 去广告模块编写指南](surge/%E6%95%99%E7%A8%8B/README.md) |
