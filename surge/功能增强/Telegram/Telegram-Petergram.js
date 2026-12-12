@@ -1,16 +1,20 @@
+// v1.0.1：异常分享参数透传，所有分支统一结束。
+(function () {
+function redirect() {
 function encode(value) {
   return encodeURIComponent(value || "");
 }
 
-function queryValue(query, key) {
-  var parts = (query || "").split("&");
+function shareValues(query) {
+  var values = Object.create(null);
+  var parts = query.split("&");
   for (var i = 0; i < parts.length; i++) {
     var pair = parts[i].split("=");
-    if (decodeURIComponent(pair[0] || "") === key) {
-      return decodeURIComponent((pair.slice(1).join("=") || "").replace(/\+/g, " "));
-    }
+    var key = decodeURIComponent((pair.shift() || "").replace(/\+/g, " "));
+    if ((key !== "url" && key !== "text") || Object.prototype.hasOwnProperty.call(values, key)) return null;
+    values[key] = decodeURIComponent(pair.join("=").replace(/\+/g, " "));
   }
-  return "";
+  return values;
 }
 
 var schemes = {
@@ -24,14 +28,14 @@ var schemes = {
   Petergram: "petergram",
 };
 
-var client = ($argument || "Telegram").trim();
-var scheme = schemes[client];
+var client = (typeof $argument === "string" ? $argument : "Telegram").trim();
+var scheme = Object.prototype.hasOwnProperty.call(schemes, client) ? schemes[client] : null;
 if (!scheme) {
-  $done({});
+  return {};
 } else {
   var match = $request.url.match(/^https?:\/\/(?:t\.me|telegram\.me)\/([^?#]+)(?:\?([^#]*))?/i);
   if (!match) {
-    $done({});
+    return {};
   } else {
     var path = match[1].split("/").filter(Boolean);
     if (path[0] === "s") path = path.slice(1);
@@ -45,9 +49,9 @@ if (!scheme) {
     } else if (path.length === 2 && path[0] === "addstickers" && /^[A-Za-z0-9_]+$/.test(path[1])) {
       location = scheme + "://addstickers?set=" + encode(path[1]);
     } else if (path.length === 2 && path[0] === "share" && path[1] === "url") {
-      var shareUrl = queryValue(query, "url");
-      if (shareUrl) {
-        location = scheme + "://msg_url?url=" + encode(shareUrl) + "&text=" + encode(queryValue(query, "text"));
+      var values = shareValues(query);
+      if (values && values.url) {
+        location = scheme + "://msg_url?url=" + encode(values.url) + "&text=" + encode(values.text);
       }
     } else if (path.length === 1 && /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(path[0]) && !query) {
       location = scheme + "://resolve?domain=" + encode(path[0]);
@@ -56,15 +60,21 @@ if (!scheme) {
     }
 
     if (!location) {
-      $done({});
+      return {};
     } else {
-      $done({
+      return {
         response: {
           status: 302,
           headers: { Location: location, "Cache-Control": "no-store, no-cache" },
           body: "",
         },
-      });
+      };
     }
   }
 }
+
+}
+var result = {};
+try { result = redirect(); } catch (_) {}
+$done(result);
+})();
