@@ -1,6 +1,15 @@
-// v1.1.1：仅处理 HTTP GET，大小写不敏感客户端匹配，区分手机号与邀请码，保留路径过滤，/s/ 透传，严格参数白名单，所有分支统一 $done()。
+// v1.1.2：支持数字选择客户端（0=Telegram，1=Petergram，2~8=其他客户端，并兼容英文名大小写不敏感）；仅处理 HTTP GET，保留路径与 /s/ 透传，严格参数白名单，所有分支统一 $done()。
 (function () {
   var SCHEMES = {
+    "1": "petergram",
+    "2": "na",
+    "3": "sg",
+    "4": "turrit",
+    "5": "ime",
+    "6": "ng",
+    "7": "lingo",
+    "8": "regram",
+    petergram: "petergram",
     nagram: "na",
     swiftgram: "sg",
     turrit: "turrit",
@@ -8,7 +17,6 @@
     nicegram: "ng",
     lingogram: "lingo",
     regram: "regram",
-    petergram: "petergram",
   };
 
   var RESERVED_PATHS = {
@@ -248,7 +256,7 @@
       return {};
     }
 
-    var client = (typeof $argument === "string" ? $argument : "Telegram").trim().toLowerCase();
+    var client = (typeof $argument === "string" ? $argument : "0").trim().toLowerCase();
     var scheme = hasOwn(SCHEMES, client) ? SCHEMES[client] : null;
     if (!scheme) {
       return {};
