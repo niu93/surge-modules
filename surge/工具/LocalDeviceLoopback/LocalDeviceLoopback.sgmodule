@@ -1,5 +1,5 @@
 #!name=Local Device Loopback
-#!desc=Reflect 10.7.0.1 back to this device for on-device developer tools.
+#!desc=Reflect 10.7.0.1 back to this device for on-device developer tools. 已在最新代理软件中失效，仅支持 Surge 商店版 6.0.1、测试版 6.100（4035）使用。
 #!category=工具
 
 [General]
