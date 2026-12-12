@@ -4,7 +4,7 @@
 #!arguments-desc=客户端可选 Telegram、Nagram、Swiftgram、Turrit、iMe、Nicegram、Lingogram、Regram、Petergram；默认 Telegram。
 
 [Script]
-Telegram-Petergram = type=http-request,pattern=^https?://(?:t\.me|telegram\.me)/.+,script-path=Telegram-Petergram.js,argument="{{{CLIENT}}}",timeout=10
+Telegram-Petergram = type=http-request,pattern=^https?://(?:t\.me|telegram\.me)/.+,script-path=https://raw.githubusercontent.com/niu93/surge-modules/5b458c16c2fab96a3d9452ee4053ba630ba9bf5a/surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.js,argument="{{{CLIENT}}}",timeout=10
 
 [MITM]
 hostname = %APPEND% t.me, telegram.me
