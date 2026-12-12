@@ -29,6 +29,7 @@
 | **拼多多去广告与精简** | `v2.0.1` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=pinduoduo)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%8B%BC%E5%A4%9A%E5%A4%9A/Pinduoduo.sgmodule) |
 | **高德地图去广告** | `v0.1.5` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=amap)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E9%AB%98%E5%BE%B7/Amap.sgmodule) |
 | **京东去广告与精简** | `v2.0.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=jd)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/JD.sgmodule) |
+| **盒马去广告** | `v1.0.0` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=freshippo)** / [说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/README.md) / [源码](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.sgmodule) |
 | **Local Device Loopback** | `工具` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=local-device-loopback)** / [说明](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/README.md) / [源码](surge/%E5%B7%A5%E5%85%B7/LocalDeviceLoopback/LocalDeviceLoopback.sgmodule) |
 | **Telegram 客户端跳转（Petergram）** | `v1.1.2` | **[一键导入](https://niu93.github.io/surge-modules/install.html?module=surge-telegram)** / [模块源码](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.sgmodule) / [脚本源码](surge/%E5%8A%9F%E8%83%BD%E5%A2%9E%E5%BC%BA/Telegram/Telegram-Petergram.js) |
 
@@ -78,6 +79,22 @@ https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9
 - 阻断核心网关私有长连接、QUIC、HTTPDNS 并剥离 `j-e-c` / `available-dictionary` 请求头保障规则命中。
 
 详细文档：[京东模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E4%BA%AC%E4%B8%9C/README.md)
+
+</details>
+
+<details>
+<summary><strong>盒马去广告</strong>（<code>v1.0.0</code> · 复制 Raw 链接与功能详情）</summary>
+
+```text
+https://raw.githubusercontent.com/niu93/surge-modules/main/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/Freshippo.sgmodule
+```
+
+- 移除开屏广告与弹窗广告，精简首页、搜索页、搜索底纹词及底部广告瀑布流；
+- 清空购物车页与「我的」页底部推荐瀑布流；
+- 支持在 Surge「编辑参数」中输入 `1` / `0` 开关我的页「会员中心入口」与「常用工具栏」；
+- 配套脚本固定至不可变 commit，MITM 作用域仅限 `acs-m.freshippo.com`。
+
+详细文档：[盒马模块说明](surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%9B%92%E9%A9%AC/README.md)
 
 </details>
 
