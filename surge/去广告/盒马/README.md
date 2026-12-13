@@ -1,6 +1,6 @@
 # 盒马去广告（v1.0.0）
 
-由作者自写 Loon 插件转换为标准 Surge 模块（脚本已固定至不可变 commit）。
+基于作者杏九（[xingjiu29/Freshippo](https://github.com/xingjiu29/Freshippo)）的 Loon 插件转换为标准 Surge 模块（脚本已固定至不可变 commit）。
 
 ## 安装地址
 
