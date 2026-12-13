@@ -1,0 +1,66 @@
+#!name=美团去广告与精简（v1.0.0）
+#!desc=基于 ZenmoFeiShi 原模块维护升级（适配美团 12.71+）：拦截开屏、底栏冗余 Tab、搜索推荐词、购物车横幅与底部推荐流，并新增隐藏「我的」页钱包与工具栏（支持编辑参数开关）。
+#!category=去广告
+#!arguments=我的页隐藏钱包:1,我的页隐藏工具栏:1
+#!arguments-desc=输入数字控制（1=隐藏，0=显示；亦兼容 true/false）：\n1. 我的页隐藏钱包：默认 1，隐藏「我的」页钱包卡片（美团借钱/美团月付，mine_walletV3），改为 0 恢复显示。\n2. 我的页隐藏工具栏：默认 1，隐藏「我的」页底部工具网格（开发票/小美评审团/更多工具等，mine_serviceV3），改为 0 恢复显示。
+
+[Rule]
+DOMAIN,shark-mt.meituan.com,REJECT,extended-matching
+DOMAIN,shark-default.meituan.com,REJECT,extended-matching
+DOMAIN,shark-dp.meituan.com,REJECT,extended-matching
+DOMAIN,shark-ps.meituan.com,REJECT,extended-matching
+DOMAIN,shark-wm.sankuai.com,REJECT,extended-matching
+DOMAIN,shark.dianping.com,REJECT,extended-matching
+DOMAIN-WILDCARD,mquic-*.meituan.com,REJECT,extended-matching
+DOMAIN,httpdnsmultiapi.meituan.com,REJECT,extended-matching
+DOMAIN,httpdnsmultiapivip.meituan.com,REJECT,extended-matching
+DOMAIN,httpdns.meituan.com,REJECT,extended-matching
+DOMAIN,httpdnsvip.meituan.com,REJECT,extended-matching
+DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT,extended-matching
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT,extended-matching
+IP-CIDR,202.90.108.13/32,REJECT,no-resolve
+IP-CIDR,202.90.110.46/32,REJECT,no-resolve
+IP-CIDR,202.90.108.69/32,REJECT,no-resolve
+IP-CIDR,202.90.110.45/32,REJECT,no-resolve
+IP-CIDR,202.90.108.68/32,REJECT,no-resolve
+IP-CIDR,202.90.110.48/32,REJECT,no-resolve
+IP-CIDR,202.90.108.67/32,REJECT,no-resolve
+IP-CIDR,202.90.110.36/32,REJECT,no-resolve
+IP-CIDR,202.90.108.54/32,REJECT,no-resolve
+IP-CIDR,202.90.108.55/32,REJECT,no-resolve
+IP-CIDR,203.76.217.51/32,REJECT,no-resolve
+IP-CIDR,203.76.217.53/32,REJECT,no-resolve
+IP-CIDR,203.76.217.241/32,REJECT,no-resolve
+IP-CIDR,203.76.217.243/32,REJECT,no-resolve
+IP-CIDR,103.202.146.30/32,REJECT,no-resolve
+IP-CIDR,103.202.146.49/32,REJECT,no-resolve
+IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+IP-CIDR,103.63.160.69/32,REJECT,no-resolve
+IP-CIDR,103.37.155.77/32,REJECT,no-resolve
+IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+IP-CIDR,111.230.0.200/32,REJECT,no-resolve
+IP-CIDR,139.9.47.231/32,REJECT,no-resolve
+IP-CIDR,121.37.4.167/32,REJECT,no-resolve
+IP-CIDR,119.29.126.219/32,REJECT,no-resolve
+IP-CIDR,106.55.217.56/32,REJECT,no-resolve
+IP-CIDR,103.37.152.224/32,REJECT,no-resolve
+IP-CIDR,119.29.48.215/32,REJECT,no-resolve
+IP-CIDR,42.193.128.160/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:4::15/128,REJECT,no-resolve
+IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
+
+[Script]
+MT-1 = type=http-response,pattern=^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab,script-path=https://raw.githubusercontent.com/niu93/surge-modules/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2/Meituan.js,requires-body=1,max-size=2097152,timeout=10
+MT-2 = type=http-response,pattern=^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$),script-path=https://raw.githubusercontent.com/niu93/surge-modules/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2/Meituan.js,requires-body=1,max-size=2097152,timeout=10
+MT-3 = type=http-response,pattern=^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display,script-path=https://raw.githubusercontent.com/niu93/surge-modules/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2/Meituan.js,argument="mine_hide_wallet={{{我的页隐藏钱包}}}&mine_hide_service={{{我的页隐藏工具栏}}}",requires-body=1,max-size=2097152,timeout=10
+MT-4 = type=http-response,pattern=^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword,script-path=https://raw.githubusercontent.com/niu93/surge-modules/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2/Meituan.js,requires-body=1,max-size=2097152,timeout=10
+MT-5 = type=http-response,pattern=^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/,script-path=https://raw.githubusercontent.com/niu93/surge-modules/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2/Meituan.js,requires-body=1,max-size=2097152,timeout=10
+MT-6 = type=http-response,pattern=^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig,script-path=https://raw.githubusercontent.com/niu93/surge-modules/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2/Meituan.js,requires-body=1,max-size=2097152,timeout=10
+MT-7 = type=http-response,pattern=^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry,script-path=https://raw.githubusercontent.com/niu93/surge-modules/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2/Meituan.js,requires-body=1,max-size=2097152,timeout=10
+MT-8 = type=http-response,pattern=^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture,script-path=https://raw.githubusercontent.com/niu93/surge-modules/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2/Meituan.js,requires-body=1,max-size=2097152,timeout=10
+
+[MITM]
+hostname = %APPEND% apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com
