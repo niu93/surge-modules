@@ -1,5 +1,5 @@
 // 盒马去广告与精简（Surge 适配版 v1.0.0）
-// 基于作者自写 Loon 插件转换，适配 Surge $argument 传参并保证所有路径恰好调用一次 $done()。
+// 基于作者杏九（xingjiu29/Freshippo）的 Loon 插件转换，适配 Surge $argument 传参并保证所有路径恰好调用一次 $done()。
 (function () {
   var url = (typeof $request === "object" && $request && $request.url) ? String($request.url) : "";
   var body = (typeof $response === "object" && $response && typeof $response.body === "string") ? $response.body : "";
