@@ -1,0 +1,29 @@
+#!name=淘宝闪购去广告（v0.1.0 抓包底座）
+#!desc=适用于淘宝闪购独立 App（eleme 12.11.68）的防绕过与 MITM 抓包底座：精准拦截 appkey=24894833 的 AMDC 私有协议下发，阻断 ele.me 核心域与 58.221.0.0/16 的非 HTTPS 443（TNET/QUIC）并禁用 Zstd 压缩。使用前请先启用本模块，强杀「淘宝闪购」并清除 App 缓存后再开启抓包冷启动。
+#!category=去广告
+#!version=0.1.0
+
+[Rule]
+# > 1. 阻断淘宝闪购核心业务域的非 HTTPS 443（覆盖阿里 TNET/SPDY 与 QUIC），使用 REJECT-NO-DROP 避免 Surge 升级 DROP 导致回退卡顿
+# > 约束：以下全部 DOMAIN 均为下方 [MITM] hostname 的子集，确保正常 TLS 被判为 HTTPS 不误杀
+AND,((OR,((DOMAIN,waimai-guide.ele.me),(DOMAIN,shopping.ele.me),(DOMAIN,mtop.ele.me),(DOMAIN,restapi.ele.me),(DOMAIN,alsc-buy2.ele.me),(DOMAIN,highway-tb.ele.me),(DOMAIN,rsc-api.ele.me),(DOMAIN,acs.m.ele.me),(DOMAIN,guide-acs.m.ele.me),(DOMAIN,sp.ele.me))),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+
+# > 2. IP 兜底：阻断旧 AMDC 缓存残留的阿里 TNET 裸连（仅针对抓包实测确认的 58.221.0.0/16 且保留 NOT HTTPS 避免误伤正常 HTTPS）
+AND,((IP-CIDR,58.221.0.0/16,no-resolve),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+
+# > 3. 拦截饿了么/淘宝闪购广告日志上报域
+DOMAIN,h-adashx.ut.ele.me,REJECT-NO-DROP
+DOMAIN,adashx.ut.ele.me,REJECT-NO-DROP
+
+[Header Rewrite]
+# > 强制降级为 gzip 并移除共享字典与 Zstd 压缩头，确保 MITM 解出明文 JSON（Surge 头名不区分大小写）
+http-request ^https?:\/\/(?:waimai-guide|shopping|mtop|restapi|alsc-buy2|highway-tb|rsc-api|acs\.m|guide-acs\.m|sp)\.ele\.me\/ header-replace Accept-Encoding gzip
+http-request ^https?:\/\/(?:waimai-guide|shopping|mtop|restapi|alsc-buy2|highway-tb|rsc-api|acs\.m|guide-acs\.m|sp)\.ele\.me\/ header-del available-dictionary
+http-request ^https?:\/\/(?:waimai-guide|shopping|mtop|restapi|alsc-buy2|highway-tb|rsc-api|acs\.m|guide-acs\.m|sp)\.ele\.me\/ header-del x-zstd
+
+[Script]
+# > 精准拦截淘宝闪购 appkey=24894833 的 AMDC 下发（支持明文 HTTP POST Body 与 URL Query；amdc.m.taobao.com 与 IP 仅覆盖明文 HTTP，未对其做 MITM 以防淘宝证书固定冲突）
+TaobaoShangou AMDC Block = type=http-request, pattern=^https?:\/\/(?:amdc\.(?:m|wapa)\.(?:ele\.me|taobao\.com)|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch(?:\?.*)?$, requires-body=1, timeout=5, script-path=https://raw.githubusercontent.com/niu93/surge-modules/0846e0cdb4a087d2687a9e37695d6b06b5bb17b6/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E6%B7%98%E5%AE%9D%E9%97%AA%E8%B4%AD/TaobaoShangou.js
+
+[MITM]
+hostname = %APPEND% waimai-guide.ele.me, shopping.ele.me, mtop.ele.me, restapi.ele.me, alsc-buy2.ele.me, highway-tb.ele.me, rsc-api.ele.me, acs.m.ele.me, guide-acs.m.ele.me, sp.ele.me, alsc-config.ele.me, air.tb.ele.me, amdc.m.ele.me
